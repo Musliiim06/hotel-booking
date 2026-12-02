@@ -1,10 +1,6 @@
 const db = require('../config/db');
 
-/**
- * Find an existing user by email or create a new one.
- * @param {Object} userData - { email, full_name, phone }
- * @returns {Promise<Object>} user record
- */
+
 async function findOrCreateUser(userData) {
     const { email, full_name, phone } = userData;
 
@@ -19,16 +15,6 @@ async function findOrCreateUser(userData) {
         error.statusCode = 400;
         throw error;
     }
-
-    // // Check if user already exists
-    // const existing = await db.query(
-    //     'SELECT * FROM users WHERE email = $1 LIMIT 1',
-    //     [email]
-    // );
-
-    // if (existing.rows.length > 0) {
-    //     return existing.rows[0];
-    // }
 
     // Insert new user
     const result = await db.query(

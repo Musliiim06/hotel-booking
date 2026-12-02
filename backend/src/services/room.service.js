@@ -1,11 +1,6 @@
 const db = require('../config/db');
 
-/**
- * Find available rooms for a given date range.
- * @param {string} startDate
- * @param {string} endDate
- * @returns {Promise<Array>}
- */
+
 async function findFreeRooms(startDate, endDate) {
     const query = `
         SELECT 

@@ -17,7 +17,7 @@ async function createCheckoutSession(req, res, next) {
             return res.status(400).json({ error: 'Start date must be before end date' });
         }
 
-        // 1. Create or retrieve user
+        // 1. Create user
         const dbUser = await userService.findOrCreateUser(user);
         const userId = dbUser.id;
 

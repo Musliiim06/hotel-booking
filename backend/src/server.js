@@ -22,7 +22,6 @@ async function gracefulShutdown(signal) {
         }
     });
 
-    // Force shutdown after timeout
     setTimeout(() => {
         console.error('Forceful shutdown after timeout.');
         process.exit(1);

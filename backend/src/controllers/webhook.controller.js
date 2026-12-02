@@ -1,10 +1,7 @@
 const stripeService = require('../services/stripe.service');
 const bookingService = require('../services/booking.service');
 
-/**
- * Handles Stripe webhook events.
- * Note: req.body MUST be raw Buffer here.
- */
+
 async function handleStripeWebhook(req, res, next) {
     const signature = req.headers['stripe-signature'];
 

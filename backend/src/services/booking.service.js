@@ -1,13 +1,5 @@
 const db = require('../config/db');
 
-/**
- * Creates bookings for the selected rooms with pessimistic row locking.
- * @param {number|string} userId
- * @param {string} startDate
- * @param {string} endDate
- * @param {Array<{room_type: string, quantity: number}>} rooms
- * @returns {Promise<Array>} created bookings
- */
 async function createBookingsWithLock(userId, startDate, endDate, rooms) {
     const client = await db.connect();
 
@@ -84,11 +76,6 @@ async function createBookingsWithLock(userId, startDate, endDate, rooms) {
     }
 }
 
-/**
- * Updates status of bookings to 'completed' after successful payment.
- * @param {Array<number>} bookingIds
- * @returns {Promise<Array>}
- */
 async function markBookingsCompleted(bookingIds) {
     if (!bookingIds || !Array.isArray(bookingIds) || bookingIds.length === 0) {
         return [];
@@ -123,11 +110,6 @@ async function markBookingsCompleted(bookingIds) {
     }
 }
 
-/**
- * Cancels bookings if session expired or payment failed.
- * @param {Array<number>} bookingIds
- * @returns {Promise<Array>}
- */
 async function markBookingsCancelled(bookingIds) {
     if (!bookingIds || !Array.isArray(bookingIds) || bookingIds.length === 0) {
         return [];
